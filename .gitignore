@@ -1,0 +1,9 @@
+*.o
+*.pdf
+*.json
+*.enc
+*.dec
+
+# Exécutables
+bigInt/bigInt
+homomorphic_encryption/client

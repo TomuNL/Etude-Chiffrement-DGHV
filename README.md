@@ -1,27 +1,44 @@
-# Du schéma complètement homomorphe DGHV
+# Chiffrement Complètement Homomorphe DGHV
 
-Lors de ce projet, nous avons étudié le schéma [DGHV](https://link.springer.com/chapter/10.1007/978-3-642-13190-5_2)
+Implémentation et étude du [schéma de chiffrement complètement homomorphe DGHV](https://link.springer.com/chapter/10.1007/978-3-642-13190-5_2) avec démonstrations pratiques sur le traitement d'images chiffrées.
 
-## Dossiers
+Pour plus d'informations détaillées sur le projet, veuillez consulter le rapport complet dans le répertoire `rapport/`.
 
-bigInt : Petite bibliothèque de calculs sur des entiers de taille arbitraire
+## Structure du Projet
 
-homomorphic_encryption : Regroupe le client, l'utilitaire de chiffrement/déchiffrement d'images et le serveur 
+```
+bigInt/                   # Bibliothèque de calculs sur entiers de taille arbitraire
+homomorphic_encryption/   # Client, serveur et utilitaires de chiffrement/déchiffrement
+image_display/            # Scripts de visualisation d'images
+image_examples/           # Exemples d'images encodées sur 16x16 bits
+rapport/                  # Rapport du projet (format Typst)
+```
 
-image_display : Script python pour afficher les images
+## Démarrage Rapide
 
-image_examples : Quelques images encodées sur 16x16 bits
+### Prérequis
 
-rapport : Fichier `.typ` du rapport
+```bash
+sudo apt install libgmp3-dev libjson-c-dev python3
+```
 
-## Pour exécuter
+### Compilation et Exécution
 
-Dépendances :
-`libgmp3-dev` et `libjson-c-dev`
+```bash
+# Compiler le projet
+cd homomorphic_encryption && make && cd ..
 
-Dans ./homomorphic_encryption :
-`make`
+# Lancer la démonstration
+python3 fun.py
+```
 
-À la racine:
-`python3 ./fun.py`
+Le script de démonstration effectue les étapes suivantes :
+1. Génération des clés de chiffrement
+2. Chiffrement des images d'exemple
+3. Exécution d'opérations homomorphes (inversion, addition, XOR, multiplication, compression)
+4. Déchiffrement et affichage des résultats
+
+## Licence
+
+Projet académique - M1 S2
 
